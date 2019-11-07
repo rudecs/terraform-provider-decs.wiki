@@ -34,7 +34,8 @@ data "decs_resgroup" "target_rg" {
   name = "test"
   tenant = "MyTenant" # this is the account (aka tenant) name, where resource group named "test" is found
 }
-# Once the above directive completes, resource group ID will be accessible as "${data.decs_resgroup.target_rg.id}"
+# Once the above directive completes, resource group ID will be accessible 
+# as "${data.decs_resgroup.target_rg.id}"
 
 # 
 # 3) Obtain OS Image information. Image ID is required to create a new VM.
@@ -46,7 +47,8 @@ data "decs_resgroup" "target_rg" {
 data "decs_image" "ubuntu_img" {
   name = "Ubuntu 16.04 v1.2.3"
 }
-# once the above directive completes, image ID will be accessible as "${data.decs_image.ubuntu_img.id}"
+# once the above directive completes, image ID will be accessible 
+# as "${data.decs_image.ubuntu_img.id}"
 
 #
 # Now that we have all necessary prerequisites (the Resource Group ID, OS image ID)
@@ -54,8 +56,8 @@ data "decs_image" "ubuntu_img" {
 #
 
 #
-# 4) Provision a VM in resource group identified by resource variable "target_rg" with the
-# following specs:
+# 4) Provision a VM in resource group identified by resource variable "target_rg" 
+# with the following specs:
 #  - name "name_of_the_vm_in_the_cloud_platform"
 #  - vCPU count - see specs
 #  - RAM size in MB - see specs
