@@ -7,9 +7,14 @@ DECS Terraform Provider позволяет управлять облачными
 Ниже приведён упрощённый пример, показывающий, как создать виртуальную машину в облачной платформе DECS с помощью Terraform.<br>
 Идентификаторы виртуального облачного пространства (aka _Resource Group_), в котором будет создана виртуальная машина, и образ операционной системы, на базе которого она должна быть создана, считываются из облачной платформы с помощью _data_-функций `decs_resgroup` и `decs_osimage` соответственно. Виртуальная машина создаётся посредством _resource_-функции `decs_vm`.
 
+Только авторизованные в контроллере облачной платформы пользователи могут управлять облачными ресурсами. Подробнее о способах авторизации см. [Обзор облачной платформы DECS](https://github.com/rudecs/decsamo/wiki/03.-%D0%9E%D0%B1%D0%B7%D0%BE%D1%80-%D0%BE%D0%B1%D0%BB%D0%B0%D1%87%D0%BD%D0%BE%D0%B9-%D0%BF%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D1%8B-DECS).
+
 ```
 # 
 # 1) Authenticate to DECS cloud controller
+# Only properly authenticated user can communicate with resource management
+# engine of the cloud platform.  
+#
 # Make sure that environment variables DECS_APP_ID and DECS_APP_SECRET are
 # properly set prior to calling Terraform. Otherwise you may specify them here
 # as "app_id" and "app_secret" parameters, but it is not adviseable from security 
@@ -25,14 +30,15 @@ provider "decs" {
 # 2) Obtain info about the resource group, in which we will create a new VM.
 # Resource group ID is one of mandatory parameters for new VM provisioning.
 #
-# Here we get info about _existing_ group named "test" owned by account (tenant) "MyTenant"
-# To create a new resource group, use 
+# Here we get info about _existing_ group named "test" owned by account 
+# (aka tenant) "MyTenant".
+# To create a new resource group, use: 
 # resource "decs_resgroup" "name_of_the_new_group" {
 #  ... }
 #
 data "decs_resgroup" "target_rg" {
   name = "test"
-  tenant = "MyTenant" # this is the account (aka tenant) name, where resource group named "test" is found
+  tenant = "MyTenant" # this is the account name, where resgroup named "test" is found
 }
 # Once the above directive completes, resource group ID will be accessible 
 # as "${data.decs_resgroup.target_rg.id}"
